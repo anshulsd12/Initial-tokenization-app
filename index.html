@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tokenization Platform</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { color: #333; text-align: center; margin-bottom: 25px; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #555; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 6px; margin-top: 25px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #218838; }
+        .section-title { border-left: 4px solid #007bff; padding-left: 10px; margin-top: 30px; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Secure Registration</h2>
+    <form id="dataForm">
+        <div class="section-title">1. Personal Details</div>
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <input type="text" id="mobile" placeholder="Mobile Number" required>
+        <input type="text" id="aadhar" placeholder="Aadhar Number" required>
+        <input type="text" id="pan" placeholder="PAN" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <input type="text" id="address" placeholder="Residential Address" required>
+
+        <div class="section-title">2. Employment Details</div>
+        <input type="text" id="company" placeholder="Current Company" required>
+        <input type="text" id="designation" placeholder="Designation" required>
+        <input type="number" id="income" placeholder="Annual Income" required>
+
+        <button type="submit">Tokenize & Save</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('dataForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            mobile: document.getElementById('mobile').value,
+            aadhar: document.getElementById('aadhar').value,
+            pan: document.getElementById('pan').value,
+            email: document.getElementById('email').value,
+            address: document.getElementById('address').value,
+            company: document.getElementById('company').value,
+            designation: document.getElementById('designation').value,
+            income: document.getElementById('income').value
+        };
+
+        try {
+            const response = await fetch('http://localhost:3000/store-data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            alert(data.message);
+            document.getElementById('dataForm').reset();
+        } catch (err) {
+            alert("Error: Could not connect to the backend.");
+        }
+    });
+</script>
+
+</body>
+</html>
